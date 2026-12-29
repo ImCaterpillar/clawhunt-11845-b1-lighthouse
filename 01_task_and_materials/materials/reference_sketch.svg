@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <rect width="1200" height="720" fill="#f8f4ea"/>
+  <rect x="20" y="20" width="1160" height="470" fill="none" stroke="#8aa0aa" stroke-dasharray="8 6"/>
+  <text x="40" y="50" font-size="22" fill="#3c5663">构图参考线稿：左上字幕 / 中部纸飞机飞行弧线 / 右侧海岬灯塔 / 左下海面鲸鱼与前景草坡</text>
+  <path d="M150 430 C270 250, 420 260, 520 360 S760 210, 890 250" fill="none" stroke="#c0504d" stroke-width="3" stroke-dasharray="10 8"/>
+  <polygon points="1012,232 978,262 978,470 1048,470 1046,262" fill="none" stroke="#2c3e50" stroke-width="3"/>
+  <rect x="0" y="488" width="1200" height="232" fill="#dcebee" stroke="#5f94a6"/>
+</svg>

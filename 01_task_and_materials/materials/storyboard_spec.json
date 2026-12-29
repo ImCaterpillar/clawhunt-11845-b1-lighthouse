@@ -1,0 +1,19 @@
+{
+  "project_id": "02834",
+  "title": "雾港灯塔与纸飞机",
+  "duration_seconds": 24,
+  "view_box": [0, 0, 1200, 720],
+  "scenes": [
+    {"index": 0, "range": [0, 6], "name": "第一幕 · 起风折纸"},
+    {"index": 1, "range": [6, 12], "name": "第二幕 · 穿云越鲸"},
+    {"index": 2, "range": [12, 18], "name": "第三幕 · 雾中灯塔"},
+    {"index": 3, "range": [18, 24], "name": "第四幕 · 星夜归航"}
+  ],
+  "palettes": {
+    "dawn": {"sky1": "#cfe3e8", "sky2": "#f5ead6"},
+    "dusk": {"sky1": "#f3b39b", "sky2": "#f9dfb6"},
+    "night": {"sky1": "#1d2e4a", "sky2": "#4a6682"}
+  },
+  "flight_loop_seconds": 12,
+  "whale_loop_seconds": 12
+}

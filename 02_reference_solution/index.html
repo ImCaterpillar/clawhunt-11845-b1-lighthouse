@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雾港灯塔与纸飞机 · 手绘插画动画工坊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✎</span>
+        <div>
+          <h1>雾港灯塔与纸飞机</h1>
+          <p>Misty Harbor &amp; Paper Plane · 手绘 SVG 叙事动画 · #02834</p>
+        </div>
+      </div>
+      <div class="palette-switch" role="group" aria-label="色板时段切换">
+        <button class="chip active" data-palette="dawn" type="button">晨雾蓝调</button>
+        <button class="chip" data-palette="dusk" type="button">暮色珊瑚</button>
+        <button class="chip" data-palette="night" type="button">星夜靛青</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card" aria-label="手绘动画舞台">
+        <div class="stage-meta">
+          <div>
+            <span class="scene-badge" id="sceneBadge">第一幕 · 起风折纸</span>
+            <span class="mono" id="timeReadout">t = 0.00s / 24.00s</span>
+          </div>
+          <div class="metrics mono">
+            <span id="fpsReadout">FPS --</span>
+            <span id="nodeCount">SVG 节点 --</span>
+            <span id="windReadout">风速 3 级</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <svg id="storySvg" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雾港灯塔与纸飞机手绘动画">
+            <defs>
+              <filter id="roughInk" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <filter id="softWash" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="11" result="w" />
+                <feDisplacementMap in="SourceGraphic" in2="w" scale="12" />
+              </filter>
+              <filter id="paperGrain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="g" />
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer><feFuncA type="linear" slope="0.07" /></feComponentTransfer>
+                <feBlend in="SourceGraphic" mode="multiply" />
+              </filter>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="skyStop1" offset="0%" stop-color="#cfe3e8" />
+                <stop id="skyStop2" offset="100%" stop-color="#f5ead6" />
+              </linearGradient>
+              <linearGradient id="beamGrad" x1="1" y1="0.5" x2="0" y2="0.5">
+                <stop offset="0%" stop-color="#ffe89e" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#ffe89e" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="lampGlow">
+                <stop offset="0%" stop-color="#fff6c4" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ffe28a" stop-opacity="0" />
+              </radialGradient>
+              <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <line x1="0" y1="0" x2="0" y2="9" stroke="#2f4858" stroke-width="1" stroke-opacity="0.18" />
+              </pattern>
+              <pattern id="seaHatch" width="26" height="14" patternUnits="userSpaceOnUse">
+                <path d="M2 8 Q9 4 16 8 T28 8" fill="none" stroke="#2c5d6e" stroke-width="1.2" stroke-opacity="0.25" />
+              </pattern>
+            </defs>
+
+            <!-- Paper background -->
+            <rect width="1200" height="720" fill="url(#skyGrad)" />
+            <g id="starsLayer" opacity="0.15"></g>
+            <circle id="sunMoon" cx="930" cy="130" r="46" fill="#fff5d6" stroke="#3b4d59" stroke-width="2" filter="url(#roughInk)" opacity="0.85" />
+
+            <!-- Sketch clouds -->
+            <g id="cloudsLayer" filter="url(#roughInk)" stroke="#415a66" stroke-width="2" fill="#fffaf0" fill-opacity="0.82"></g>
+
+            <!-- Distant mountains -->
+            <g filter="url(#roughInk)" stroke="#3b5563" stroke-width="2.2" stroke-linejoin="round">
+              <path id="mtnBack" d="M-20 470 L120 340 L215 405 L340 300 L475 420 L585 355 L720 468 Z" fill="#b9cfd3" />
+              <path id="mtnFront" d="M180 495 L330 385 L430 445 L540 365 L675 478 L790 410 L900 500 Z" fill="#98b7bd" />
+            </g>
+
+            <!-- Harbor headland & Lighthouse -->
+            <g filter="url(#roughInk)">
+              <path d="M840 540 Q920 445 1040 452 Q1140 458 1225 520 L1225 720 L820 720 Z" fill="#7d9a8a" stroke="#2f4858" stroke-width="2.6" />
+              <path d="M840 540 Q920 445 1040 452 Q1140 458 1225 520" fill="none" stroke="#2f4858" stroke-width="2.4" />
+              <!-- Lighthouse beam (rotates) -->
+              <g id="beamGroup" transform="translate(1012 274)">
+                <path id="beamCone" d="M0 -16 L-720 -135 L-720 135 L0 16 Z" fill="url(#beamGrad)" opacity="0.78" style="mix-blend-mode: screen" />
+              </g>
+              <!-- Tower -->
+              <path d="M978 470 L990 285 L1034 285 L1048 470 Z" fill="#fbf6ec" stroke="#2c3e50" stroke-width="3" />
+              <path d="M983 420 L1043 420 L1040 390 L985 390 Z" fill="#d9534f" opacity="0.85" stroke="#2c3e50" stroke-width="2" />
+              <path d="M986 345 L1038 345 L1036 320 L988 320 Z" fill="#d9534f" opacity="0.85" stroke="#2c3e50" stroke-width="2" />
+              <rect x="984" y="262" width="56" height="24" rx="3" fill="#ffe89e" stroke="#2c3e50" stroke-width="2.6" />
+              <circle id="lampHalo" cx="1012" cy="274" r="54" fill="url(#lampGlow)" />
+              <path d="M978 262 L1012 232 L1046 262 Z" fill="#3f5e6d" stroke="#2c3e50" stroke-width="2.8" />
+              <path d="M1012 232 L1012 216" stroke="#2c3e50" stroke-width="2.5" />
+              <rect x="1002" y="438" width="20" height="32" rx="9" fill="#4b3b31" stroke="#2c3e50" stroke-width="2" />
+              <!-- Pine trees -->
+              <g stroke="#2c3e50" stroke-width="2.2" fill="#4f7a68">
+                <path d="M1090 462 l-24 44 h48 z" /><path d="M1090 440 l-19 34 h38 z" />
+                <path d="M1140 478 l-22 40 h44 z" /><path d="M1138 458 l-18 32 h36 z" />
+              </g>
+            </g>
+
+            <!-- Sea -->
+            <rect x="0" y="488" width="1200" height="232" fill="#5f94a6" opacity="0.88" />
+            <rect x="0" y="488" width="1200" height="232" fill="url(#seaHatch)" />
+            <g id="wavesLayer" fill="none" stroke="#eaf6f6" stroke-width="2" stroke-opacity="0.65" filter="url(#roughInk)"></g>
+
+            <!-- Whale -->
+            <g id="whaleGroup" transform="translate(330 520)" filter="url(#roughInk)">
+              <path d="M-110 22 Q-98 -34 -10 -32 Q88 -30 116 14 Q132 4 148 -16 Q146 12 130 26 Q110 52 8 50 Q-86 50 -110 22 Z" fill="#436d82" stroke="#233d4b" stroke-width="3" />
+              <path d="M-92 28 Q-15 38 96 26" fill="none" stroke="#d9ecef" stroke-width="2" stroke-dasharray="5 5" />
+              <circle cx="-66" cy="-4" r="4.5" fill="#1d2d35" />
+              <path d="M-78 8 Q-62 16 -46 9" fill="none" stroke="#1d2d35" stroke-width="2.2" stroke-linecap="round" />
+              <g id="spoutGroup" stroke="#f4fbfb" stroke-width="3" stroke-linecap="round" fill="none">
+                <path class="spout" d="M-28 -32 Q-42 -68 -62 -84" />
+                <path class="spout" d="M-24 -34 Q-22 -78 -28 -96" />
+                <path class="spout" d="M-20 -32 Q-4 -68 12 -84" />
+              </g>
+            </g>
+
+            <!-- Sailing boat -->
+            <g id="boatGroup" transform="translate(660 540)" filter="url(#roughInk)">
+              <path d="M-54 0 L54 0 L38 24 L-38 24 Z" fill="#b8543f" stroke="#2b3d46" stroke-width="2.6" />
+              <line x1="0" y1="0" x2="0" y2="-96" stroke="#2b3d46" stroke-width="3" />
+              <path id="sailMain" d="M4 -92 Q46 -54 40 -8 L4 -8 Z" fill="#fff8e8" stroke="#2b3d46" stroke-width="2.4" />
+              <path d="M-4 -82 L-40 -10 L-4 -10 Z" fill="#f4d58d" stroke="#2b3d46" stroke-width="2.2" />
+            </g>
+
+            <!-- Sketchy path for paper plane -->
+            <path id="flightPath" d="M150 430 C270 250, 420 260, 520 360 S760 210, 890 250 S760 410, 560 430 S300 470, 190 380" fill="none" stroke="#d9534f" stroke-width="2.4" stroke-dasharray="7 8" opacity="0.65" filter="url(#roughInk)" />
+            <g id="planeTrail"></g>
+            <g id="planeGroup" transform="translate(150 430)" filter="url(#roughInk)">
+              <path d="M-28 8 L34 -16 L-8 22 L-12 10 Z" fill="#fffdf7" stroke="#263b47" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M-28 8 L34 -16 L-4 6" fill="none" stroke="#263b47" stroke-width="1.8" />
+              <path d="M-12 10 L-4 6 L-8 22" fill="#e7d7b9" stroke="#263b47" stroke-width="1.6" />
+            </g>
+
+            <!-- Foreground cliff grass -->
+            <g filter="url(#roughInk)">
+              <path d="M-10 590 Q120 555 260 585 Q360 610 440 720 L-10 720 Z" fill="#6f947b" stroke="#2b4a3c" stroke-width="2.6" />
+              <g id="grassLayer" stroke="#2b4a3c" stroke-width="2.2" stroke-linecap="round" fill="none"></g>
+            </g>
+
+            <!-- Hand-drawn caption -->
+            <g id="captionGroup" font-family="'Kaiti','STKaiti','Microsoft YaHei',serif">
+              <rect x="34" y="34" width="330" height="58" rx="10" fill="#fffdf5" fill-opacity="0.84" stroke="#2f4858" stroke-width="1.8" filter="url(#roughInk)" />
+              <text id="captionTitle" x="54" y="61" font-size="20" font-weight="700" fill="#233d4b">起风了，把心愿折进纸飞机</text>
+              <text id="captionSub" x="54" y="82" font-size="13" fill="#486572">点击灯塔可开关光束 · 移动鼠标吹动微风</text>
+            </g>
+
+            <!-- Click target on lighthouse -->
+            <circle id="lighthouseHit" cx="1012" cy="274" r="42" fill="transparent" style="cursor:pointer" role="button" aria-label="切换灯塔光束" />
+            <!-- Paper grain overlay -->
+            <rect width="1200" height="720" fill="transparent" filter="url(#paperGrain)" pointer-events="none" />
+          </svg>
+        </div>
+
+        <div class="controls">
+          <button id="playBtn" class="primary" type="button">暂停</button>
+          <button id="restartBtn" type="button">重播</button>
+          <input id="scrubber" type="range" min="0" max="24" step="0.01" value="0" aria-label="时间轴拖动" />
+          <label class="speed-label">倍速
+            <select id="speedSelect" aria-label="播放倍速">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="导演控制面板">
+        <div class="panel-section">
+          <h2>分镜章节（4 幕 / 24 秒循环）</h2>
+          <div class="scene-list" id="sceneList">
+            <button type="button" class="scene-btn active" data-scene="0"><b>01</b> 起风折纸 <span>0–6s</span></button>
+            <button type="button" class="scene-btn" data-scene="1"><b>02</b> 穿云越鲸 <span>6–12s</span></button>
+            <button type="button" class="scene-btn" data-scene="2"><b>03</b> 雾中灯塔 <span>12–18s</span></button>
+            <button type="button" class="scene-btn" data-scene="3"><b>04</b> 星夜归航 <span>18–24s</span></button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>手绘动力学</h2>
+          <label class="slider-row">海风强度 <output id="windVal">3</output>
+            <input id="windSlider" type="range" min="1" max="10" value="3" />
+          </label>
+          <label class="slider-row">线条抖动 <output id="wobbleVal">3.4</output>
+            <input id="wobbleSlider" type="range" min="0" max="8" step="0.2" value="3.4" />
+          </label>
+          <label class="toggle-row"><input id="trailToggle" type="checkbox" checked /> 显示纸飞机手绘虚线轨迹</label>
+          <label class="toggle-row"><input id="beamToggle" type="checkbox" checked /> 开启灯塔旋转光束</label>
+        </div>
+
+        <div class="panel-section note-card">
+          <h3>工艺笔记</h3>
+          <p>纯内联 SVG 构建；<code>feTurbulence</code> + <code>feDisplacementMap</code> 生成铅笔毛边；斜线排线与海水波纹图案叠加纸张颗粒；贝塞尔路径参数化驱动纸飞机姿态与鲸鱼浮沉。</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

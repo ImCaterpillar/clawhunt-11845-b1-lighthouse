@@ -1,0 +1,34 @@
+ClawHunt #11845 B1 Visual Coding Rubric Verification
+UTC-like local run: 2026-12-29 12:49:04
+
+V01 [visual] True - 主画面为内联 SVG 且包含不少于 180 个矢量节点
+V02 [visual] True - 存在 feTurbulence + feDisplacementMap 手绘毛边滤镜
+V03 [visual] True - 存在排线图案 pattern 与纸张颗粒 filter
+V04 [visual] True - 灯塔、纸飞机、鲸鱼、帆船、波浪、草丛六类主体元素均存在
+V05 [visual] True - 纸飞机虚线飞行路径可见且长度大于 1200px
+V06 [visual] True - 切换暮色珊瑚色板后天空渐变停止色变为 #f3b39b
+V07 [visual] True - 切换星夜靛青色板后星空层透明度提升至 0.9 以上
+V08 [visual] True - 舞台在 1280x800 视口内完整渲染且无横向溢出
+F01 [functional] True - 点击暂停后播放状态 playing 变为 false
+F02 [functional] True - 再次点击播放按钮恢复 playing 为 true
+F03 [functional] True - 点击重播按钮后时间 t 归零
+F04 [functional] True - 拖动时间轴到 13 秒时进入第三幕（sceneIndex=2）
+F05 [functional] True - 点击分镜按钮 4 后字幕与时间跳到第四幕（t>=18）
+F06 [functional] True - 倍速选择 2.0x 后 state.speed 等于 2
+F07 [functional] True - 调整海风滑块为 8 时状态 wind=8 且读数同步更新
+F08 [functional] True - 调整线条抖动滑块为 6 时 feDisplacementMap scale 更新
+F09 [functional] True - 直接点击灯塔图形可切换灯塔光束开关
+F10 [functional] True - 取消勾选尾迹开关后尾迹圆点透明度为 0
+Q01 [quantitative] True - 纸飞机在 t=2 与 t=5 时的 SVG transform 坐标发生显著位移（>40px）
+Q02 [quantitative] True - 纸飞机运动周期为 12 秒（t=2 与 t=14 坐标误差小于 2px）
+Q03 [quantitative] True - 鲸鱼 transform 在 1 秒间隔内发生周期位移（t=1 高于 t=6）
+Q04 [quantitative] True - 海浪 path d 属性随时间更新（t=0.5 与 t=2.0 波形不同）
+Q05 [quantitative] True - 连续运行 1.5 秒无控制台错误、无 pageerror，页面 FPS 读数正常更新
+Q06 [quantitative] True - 题包四目录与 scenario_identity.json、授权文档全部齐备且唯一标识匹配
+
+Console errors: 0 []
+Page errors: 0 []
+SVG node count: 223
+Flight path length: 1700.84px
+TOTAL: 24/24 passed
+ALL_TRUE: True

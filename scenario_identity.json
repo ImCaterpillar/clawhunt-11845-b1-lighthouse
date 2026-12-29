@@ -1,0 +1,16 @@
+{
+  "problem_id": "#02834",
+  "clawhunt_problem_id": 11845,
+  "scenario": "手绘插画动画",
+  "category": "B1 Visual Coding SVG 与动画",
+  "product_name": "雾港灯塔与纸飞机 · Misty Harbor & Paper Plane",
+  "unique_motif": "海滨雾港灯塔 + 承载心愿的纸飞机贝塞尔飞行 + 鲸鱼喷水与帆船",
+  "theme_colors": {
+    "dawn": ["#cfe3e8", "#f5ead6"],
+    "dusk": ["#f3b39b", "#f9dfb6"],
+    "night": ["#1d2e4a", "#4a6682"],
+    "accent_red": "#d9534f"
+  },
+  "layout_signature": "左侧 1200x720 手绘 SVG 舞台 + 右侧 310px 导演控制面板 + 底部时间轴/倍速控制栏",
+  "difficulty": "expert"
+}
